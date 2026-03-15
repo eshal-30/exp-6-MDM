@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Real Time Search</title>
+
+<script>
+
+function searchData(str){
+
+if(str.length==0){
+document.getElementById("result").innerHTML="";
+return;
+}
+
+var xhr=new XMLHttpRequest();
+
+xhr.onreadystatechange=function(){
+
+if(this.readyState==4 && this.status==200){
+document.getElementById("result").innerHTML=this.responseText;
+}
+
+};
+
+xhr.open("GET","search.php?q="+str,true);
+xhr.send();
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Search Movies / Books</h2>
+
+<input type="text" onkeyup="searchData(this.value)" placeholder="Search here...">
+
+<div id="result"></div>
+
+</body>
+</html>
